@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zelen — AI &amp; RevOps Consultancy</title>
+<meta name="description" content="Zelen helps commercial teams — sales, marketing, RevOps — actually put AI to work. Training, implementation, and systems that stick." />
+
+<!-- Outfit, weight 300 (Light) only, per brand direction -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --warm-white:#F0EFEA;
+    --onyx:#0E0F0D;
+    --charcoal:#1C1F1A;
+    --slate:#3A4038;
+    --sage:#6B7A65;
+    --mist:#A8B89E;
+
+    --nav-height:84px;
+    --container:1160px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+
+  html{
+    scroll-behavior:smooth;
+    scroll-padding-top:var(--nav-height);
+  }
+
+  body{
+    margin:0;
+    background:var(--warm-white);
+    color:var(--onyx);
+    font-family:'Outfit', 'Helvetica Neue', Arial, sans-serif;
+    font-weight:300;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{ max-width:100%; display:block; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ul{ list-style:none; margin:0; padding:0; }
+
+  .container{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    display:block;
+    font-size:0.72rem;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--sage);
+    margin-bottom:18px;
+  }
+
+  .eyebrow--onyx{ color:var(--mist); }
+
+  h1,h2,h3{
+    font-weight:300;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  p{ margin:0; }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 30px;
+    font-family:inherit;
+    font-weight:300;
+    font-size:0.95rem;
+    letter-spacing:0.02em;
+    border-radius:2px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:background-color .25s ease, color .25s ease, border-color .25s ease, opacity .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--onyx);
+    color:var(--warm-white);
+    border-color:var(--onyx);
+  }
+  .btn-primary:hover{ opacity:0.82; }
+  .btn-secondary{
+    background:transparent;
+    color:var(--onyx);
+    border-color:var(--slate);
+  }
+  .btn-secondary:hover{ border-color:var(--onyx); }
+  .btn-on-dark.btn-primary{
+    background:var(--mist);
+    color:var(--onyx);
+    border-color:var(--mist);
+  }
+  .btn-on-dark.btn-secondary{
+    background:transparent;
+    color:var(--warm-white);
+    border-color:var(--slate);
+  }
+  .btn-on-dark.btn-secondary:hover{ border-color:var(--mist); }
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    height:var(--nav-height);
+    display:flex;
+    align-items:center;
+    z-index:1000;
+    background:rgba(240,239,234,0);
+    border-bottom:1px solid transparent;
+    transition:background-color .3s ease, border-color .3s ease;
+  }
+  .nav.is-scrolled{
+    background:rgba(240,239,234,0.92);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    border-bottom-color:var(--slate);
+  }
+  .nav-inner{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-size:1.25rem;
+    letter-spacing:0.04em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  /* SVG LOGO PLACEHOLDER: swap the text wordmark below for the brand SVG mark when available */
+  .logo-mark{
+    width:22px; height:22px;
+    border:1px solid var(--onyx);
+    border-radius:50%;
+    flex:0 0 auto;
+  }
+
+  .nav-right{
+    display:flex;
+    align-items:center;
+    gap:40px;
+  }
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:36px;
+  }
+  .nav-links a{
+    font-size:0.92rem;
+    letter-spacing:0.01em;
+    position:relative;
+    padding-bottom:4px;
+    border-bottom:1px solid transparent;
+    transition:border-color .25s ease, color .25s ease;
+  }
+  .nav-links a:hover{ border-bottom-color:var(--slate); }
+
+  .lang-toggle{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.85rem;
+    letter-spacing:0.06em;
+  }
+  .lang-toggle button{
+    background:none;
+    border:none;
+    font-family:inherit;
+    font-weight:300;
+    font-size:0.85rem;
+    letter-spacing:0.06em;
+    color:var(--sage);
+    cursor:pointer;
+    padding:4px 2px;
+  }
+  .lang-toggle button[aria-pressed="true"]{
+    color:var(--onyx);
+    border-bottom:1px solid var(--onyx);
+  }
+  .lang-toggle .sep{ color:var(--slate); }
+
+  .nav-toggle{
+    display:none;
+    background:none;
+    border:1px solid var(--slate);
+    border-radius:2px;
+    width:42px;
+    height:38px;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+  }
+  .nav-toggle span,
+  .nav-toggle span::before,
+  .nav-toggle span::after{
+    content:"";
+    display:block;
+    width:18px;
+    height:1px;
+    background:var(--onyx);
+    position:relative;
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .nav-toggle span::before{ position:absolute; top:-6px; }
+  .nav-toggle span::after{ position:absolute; top:6px; }
+
+  /* ---------- Sections (shared) ---------- */
+  section{ padding:128px 0; }
+  .section-head{
+    max-width:640px;
+    margin-bottom:64px;
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem, 3.4vw, 2.6rem);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:calc(var(--nav-height) + 96px);
+    padding-bottom:120px;
+  }
+  .hero-inner{
+    max-width:820px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5.4vw, 4.1rem);
+    line-height:1.12;
+  }
+  .hero p.subhead{
+    margin-top:28px;
+    font-size:clamp(1.05rem, 1.6vw, 1.25rem);
+    color:var(--charcoal);
+    max-width:600px;
+  }
+  .hero-ctas{
+    margin-top:44px;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .hero-rule{
+    margin-top:96px;
+    border:none;
+    border-top:1px solid var(--slate);
+  }
+
+  /* ---------- The Gap ---------- */
+  .gap-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--slate);
+    border:1px solid var(--slate);
+  }
+  .gap-card{
+    background:var(--warm-white);
+    padding:36px 30px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .gap-mark{
+    width:30px; height:30px;
+  }
+  .gap-card .lead{
+    font-size:1.05rem;
+    color:var(--onyx);
+    line-height:1.4;
+  }
+  .gap-card .support{
+    font-size:0.9rem;
+    color:var(--sage);
+  }
+
+  /* ---------- Services ---------- */
+  .services-framing{
+    max-width:640px;
+    margin-top:20px;
+    color:var(--charcoal);
+    font-size:1.02rem;
+  }
+  .pillars{
+    margin-top:64px;
+    display:grid;
+    grid-template-columns:1.15fr 1fr 1fr;
+    gap:24px;
+  }
+  .pillar{
+    padding:40px 32px;
+    border:1px solid var(--slate);
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+  .pillar--primary{
+    background:var(--charcoal);
+    color:var(--warm-white);
+    border-color:var(--charcoal);
+  }
+  .pillar-index{
+    font-size:0.75rem;
+    letter-spacing:0.28em;
+    color:var(--sage);
+  }
+  .pillar--primary .pillar-index{ color:var(--mist); }
+  .pillar h3{
+    font-size:1.5rem;
+  }
+  .pillar-items li{
+    padding:12px 0;
+    border-top:1px solid var(--slate);
+    font-size:0.94rem;
+    color:var(--charcoal);
+  }
+  .pillar--primary .pillar-items li{
+    border-top-color:rgba(168,184,158,0.28);
+    color:var(--warm-white);
+  }
+  .pillar-items li:first-child{ border-top:none; padding-top:0; }
+
+  /* ---------- Approach (Onyx anchor section) ---------- */
+  .approach{
+    background:var(--onyx);
+    color:var(--warm-white);
+  }
+  .approach .section-head h2{ color:var(--warm-white); }
+  .approach-steps{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:48px;
+  }
+  .approach-step{
+    padding-top:28px;
+    border-top:1px solid var(--slate);
+  }
+  .approach-step .num{
+    font-size:0.9rem;
+    letter-spacing:0.1em;
+    color:var(--mist);
+    display:block;
+    margin-bottom:22px;
+  }
+  .approach-step h3{
+    font-size:1.4rem;
+    margin-bottom:16px;
+  }
+  .approach-step p{
+    color:#C9CBC3;
+    font-size:0.98rem;
+    line-height:1.6;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:72px;
+    align-items:start;
+  }
+  .portrait{
+    aspect-ratio:4/5;
+    background:var(--charcoal);
+    border:1px solid var(--slate);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--mist);
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    text-align:center;
+    padding:24px;
+  }
+  .about-bio p{
+    font-size:1.1rem;
+    line-height:1.7;
+    color:var(--charcoal);
+  }
+  .testimonials{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .testimonial{
+    border:1px solid var(--slate);
+    padding:28px;
+    font-size:0.92rem;
+    color:var(--sage);
+    font-style:normal;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{
+    text-align:center;
+  }
+  .contact .section-head{
+    margin:0 auto 48px;
+    max-width:620px;
+  }
+  .contact .eyebrow{ margin-left:auto; margin-right:auto; }
+  .contact-ctas{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--slate);
+    padding:40px 0;
+  }
+  .footer-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+    font-size:0.85rem;
+    color:var(--sage);
+  }
+  .footer-links{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .footer-links a:hover{ color:var(--onyx); }
+  .footer-note{
+    color:var(--sage);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px){
+    .pillars{ grid-template-columns:1fr; }
+    .about-grid{ grid-template-columns:1fr; }
+    .approach-steps{ grid-template-columns:1fr; gap:36px; }
+    .testimonials{ grid-template-columns:1fr; }
+    .gap-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  @media (max-width: 720px){
+    section{ padding:88px 0; }
+    .container{ padding:0 22px; }
+    .gap-grid{ grid-template-columns:1fr; }
+
+    .nav-toggle{ display:flex; }
+    .nav-right{
+      position:fixed;
+      top:var(--nav-height);
+      left:0; right:0;
+      background:var(--warm-white);
+      border-bottom:1px solid var(--slate);
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0;
+      padding:8px 22px 28px;
+      transform:translateY(-8px);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .25s ease, transform .25s ease;
+    }
+    .nav-right.is-open{
+      opacity:1;
+      transform:translateY(0);
+      pointer-events:auto;
+    }
+    .nav-links{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0;
+      width:100%;
+    }
+    .nav-links a{
+      width:100%;
+      padding:14px 0;
+      border-bottom:1px solid var(--slate);
+    }
+    .lang-toggle{ margin-top:18px; }
+
+    .hero{ padding-top:calc(var(--nav-height) + 56px); }
+    .hero-ctas{ flex-direction:column; align-items:stretch; }
+    .hero-ctas .btn{ width:100%; }
+
+    .contact-ctas{ flex-direction:column; align-items:stretch; }
+    .contact-ctas .btn{ width:100%; }
+
+    .footer-inner{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="site-nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#top" aria-label="Zelen — home">
+      <!-- SVG LOGO PLACEHOLDER: replace .logo-mark + text with final brand SVG -->
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span data-i18n="nav.logo">Zelen</span>
+    </a>
+
+    <div class="nav-right" id="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#gap" data-i18n="nav.literacy">AI Literacy</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#approach" data-i18n="nav.approach">Approach</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <span class="sep">|</span>
+        <button type="button" id="lang-sr" aria-pressed="false">SR</button>
+      </div>
+    </div>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-right">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="container hero-inner">
+      <h1 data-i18n="hero.headline">AI is the new digital literacy. Most teams aren't fluent yet.</h1>
+      <p class="subhead" data-i18n="hero.subhead">We help commercial teams — sales, marketing, RevOps — actually put AI to work. Starting with the skills, ending with systems that stick.</p>
+      <div class="hero-ctas">
+        <!-- COURSE LINK PLACEHOLDER: point to training/course page -->
+        <a class="btn btn-primary" href="#services" data-i18n="hero.ctaPrimary">Explore the training</a>
+        <!-- CAL.COM LINK PLACEHOLDER: replace # with booking URL -->
+        <a class="btn btn-secondary" href="#contact" data-i18n="hero.ctaSecondary">Book a call</a>
+      </div>
+    </div>
+    <div class="container">
+      <hr class="hero-rule" />
+    </div>
+  </section>
+
+  <!-- ============ THE GAP ============ -->
+  <section id="gap">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="gap.eyebrow">THE GAP</span>
+        <h2 data-i18n="gap.heading">Everyone knows AI matters. Almost no one uses it well.</h2>
+      </div>
+    </div>
+    <div class="container">
+      <div class="gap-grid" id="gap-grid">
+        <!-- gap cards injected via JS template using data-i18n paths gap.cards.N -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="services.eyebrow">SERVICES</span>
+        <h2 data-i18n="services.heading">Three layers. One direction.</h2>
+        <p class="services-framing" data-i18n="services.framing">Clean data enables RevOps. RevOps makes AI meaningful. Most teams start with AI training — the rest follows.</p>
+      </div>
+
+      <div class="pillars" id="pillars">
+        <!-- pillar cards injected via JS template using data-i18n paths services.pillars.N -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APPROACH (Onyx anchor section) ============ -->
+  <section class="approach" id="approach">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow eyebrow--onyx" data-i18n="approach.eyebrow">APPROACH</span>
+        <h2 data-i18n="approach.heading">Start where the value is. Build as you go.</h2>
+      </div>
+
+      <div class="approach-steps" id="approach-steps">
+        <!-- step blocks injected via JS template using data-i18n paths approach.steps.N -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT + SOCIAL PROOF ============ -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="about.eyebrow">ABOUT</span>
+      </div>
+
+      <div class="about-grid">
+        <!-- PORTRAIT PLACEHOLDER: replace with <img src="..." alt="Founder portrait"> -->
+        <div class="portrait" role="img" data-i18n="about.portraitAlt">Founder portrait — placeholder</div>
+
+        <div class="about-bio">
+          <p data-i18n="about.bio">[Founder bio — 15+ years in B2B commercial leadership, 400+ professionals trained]</p>
+        </div>
+      </div>
+
+      <div class="testimonials" id="testimonials">
+        <!-- testimonial placeholders injected via JS, no names invented -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="contact.eyebrow">CONTACT</span>
+        <h2 data-i18n="contact.heading">Ready to make AI actually work?</h2>
+      </div>
+      <div class="contact-ctas">
+        <!-- CAL.COM LINK PLACEHOLDER -->
+        <a class="btn btn-primary" href="#" data-i18n="contact.ctaPrimary">Book a call</a>
+        <!-- COURSE LINK PLACEHOLDER -->
+        <a class="btn btn-secondary" href="#" data-i18n="contact.ctaSecondary">See the course</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container footer-inner">
+    <span data-i18n="nav.logo">Zelen</span>
+
+    <div class="footer-links">
+      <a href="https://zelen.be" target="_blank" rel="noopener">zelen.be</a>
+      <!-- LINKEDIN URL PLACEHOLDER -->
+      <a href="#" target="_blank" rel="noopener" data-i18n="footer.linkedin">LinkedIn</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="lang-en-footer" aria-pressed="true">EN</button>
+        <span class="sep">|</span>
+        <button type="button" id="lang-sr-footer" aria-pressed="false">SR</button>
+      </div>
+    </div>
+
+    <span class="footer-note" data-i18n="footer.builtIn">Built in Belgium &amp; Serbia.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------------------------------------------------------------
+  // Translations. Language state kept in memory only (no localStorage)
+  // ---------------------------------------------------------------
+  var translations = {
+    en: {
+      nav: {
+        logo: "Zelen",
+        literacy: "AI Literacy",
+        services: "Services",
+        approach: "Approach",
+        contact: "Contact"
+      },
+      hero: {
+        headline: "AI is the new digital literacy. Most teams aren’t fluent yet.",
+        subhead: "We help commercial teams — sales, marketing, RevOps — actually put AI to work. Starting with the skills, ending with systems that stick.",
+        ctaPrimary: "Explore the training",
+        ctaSecondary: "Book a call"
+      },
+      gap: {
+        eyebrow: "THE GAP",
+        heading: "Everyone knows AI matters. Almost no one uses it well.",
+        cards: [
+          { lead: "“We know AI matters, but our team doesn’t actually use it.”", support: "Tools sit open in a tab and get ignored." },
+          { lead: "“Everyone prompts differently, nothing is repeatable.”", support: "No shared standard, no reliable output." },
+          { lead: "“Our data is a mess, so AI gives us garbage.”", support: "Scattered sources, a messy CRM." },
+          { lead: "“We tried tools, but nothing stuck.”", support: "No process, no adoption, no results." }
+        ]
+      },
+      services: {
+        eyebrow: "SERVICES",
+        heading: "Three layers. One direction.",
+        framing: "Clean data enables RevOps. RevOps makes AI meaningful. Most teams start with AI training — the rest follows.",
+        pillars: [
+          {
+            index: "01",
+            title: "AI",
+            items: ["Courses & training (AI foundations, prompt engineering, custom assistants, vibe-coding)", "AI audit", "AI implementation", "AI reporting"]
+          },
+          {
+            index: "02",
+            title: "RevOps",
+            items: ["Training", "RevOps assessment", "Process implementation", "Reporting matrix & KPIs", "Marketing ↔ Sales alignment (handoff rules, lead definitions)", "CRM setup & optimization (pipeline, automation, lead routing)"]
+          },
+          {
+            index: "03",
+            title: "Data Management",
+            items: ["Data audit & health check", "Source consolidation into one source of truth", "CRM cleanup & deduplication", "GDPR-compliant enrichment", "Data governance & data dictionary", "Integrations (incl. SEF for Serbia)"]
+          }
+        ]
+      },
+      approach: {
+        eyebrow: "APPROACH",
+        heading: "Start where the value is. Build as you go.",
+        steps: [
+          { num: "01", title: "Learn", body: "Your team gets fluent in AI with training built around real commercial work." },
+          { num: "02", title: "Organize", body: "We clean the data and tighten the processes so AI has something solid to stand on." },
+          { num: "03", title: "Scale", body: "Systems, reporting, and automation that keep working after we leave." }
+        ]
+      },
+      about: {
+        eyebrow: "ABOUT",
+        portraitAlt: "Founder portrait — placeholder",
+        bio: "[Founder bio — 15+ years in B2B commercial leadership, 400+ professionals trained]",
+        testimonials: [
+          "[Testimonial — pending consent]",
+          "[Testimonial — pending consent]",
+          "[Testimonial — pending consent]"
+        ]
+      },
+      contact: {
+        eyebrow: "CONTACT",
+        heading: "Ready to make AI actually work?",
+        ctaPrimary: "Book a call",
+        ctaSecondary: "See the course"
+      },
+      footer: {
+        linkedin: "LinkedIn",
+        builtIn: "Built in Belgium & Serbia."
+      }
+    },
+
+    sr: {
+      nav: {
+        logo: "Zelen",
+        literacy: "AI pismenost",
+        services: "Usluge",
+        approach: "Pristup",
+        contact: "Kontakt"
+      },
+      hero: {
+        headline: "AI je nova digitalna pismenost. Većina timova još ne govori taj jezik.",
+        subhead: "Pomažemo komercijalnim timovima — prodaja, marketing, RevOps — da AI zaista puste u rad. Krećemo od veština, završavamo sistemima koji ostaju.",
+        ctaPrimary: "Pogledaj obuku",
+        ctaSecondary: "Zakaži poziv"
+      },
+      gap: {
+        eyebrow: "JAZ",
+        heading: "Svi znaju da je AI bitan. Skoro niko ga ne koristi kako treba.",
+        cards: [
+          { lead: "“Znamo da je AI bitan, ali ga tim zapravo ne koristi.”", support: "Alat stoji otvoren u tabu i ignoriše se." },
+          { lead: "“Svako promptuje drugačije, ništa se ne ponavlja.”", support: "Nema standarda, nema pouzdanog rezultata." },
+          { lead: "“Podaci su nam haos, pa AI vraća đubre.”", support: "Rasuti izvori, prljav CRM." },
+          { lead: "“Probali smo alate, ali ništa se nije primilo.”", support: "Nema procesa, nema usvajanja, nema rezultata." }
+        ]
+      },
+      services: {
+        eyebrow: "USLUGE",
+        heading: "Tri sloja. Jedan pravac.",
+        framing: "Čisti podaci omogućavaju RevOps. RevOps čini AI smislenim. Većina timova kreće od AI obuke — ostalo sledi.",
+        pillars: [
+          {
+            index: "01",
+            title: "AI",
+            items: ["Kursevi i obuke (osnove AI-ja, prompt inženjering, specijalizovani asistenti, vibe-coding)", "AI audit", "AI implementacija", "AI reporting"]
+          },
+          {
+            index: "02",
+            title: "RevOps",
+            items: ["Obuka", "RevOps assessment", "Implementacija procesa", "Reporting matrica i KPI", "Marketing ↔ Sales alignment (handoff pravila, definicija lida)", "CRM setup i optimizacija (pipeline, automatizacije, lead routing)"]
+          },
+          {
+            index: "03",
+            title: "Data Management",
+            items: ["Data audit i health check", "Konsolidacija izvora u jedan izvor istine", "CRM cleanup i deduplikacija", "GDPR-compliant enrichment", "Data governance i data dictionary", "Integracije (uklj. SEF za Srbiju)"]
+          }
+        ]
+      },
+      approach: {
+        eyebrow: "PRISTUP",
+        heading: "Kreni odakle je vrednost. Gradi u hodu.",
+        steps: [
+          { num: "01", title: "Uči", body: "Tim ovladava AI-jem kroz obuku vezanu za stvaran komercijalni rad." },
+          { num: "02", title: "Uredi", body: "Čistimo podatke i zatežemo procese da AI ima na čemu da stoji." },
+          { num: "03", title: "Skaliraj", body: "Sistemi, reporting i automatizacije koji rade i kad odemo." }
+        ]
+      },
+      about: {
+        eyebrow: "O MENI",
+        portraitAlt: "Portret osnivača — placeholder",
+        bio: "[Biografija osnivača — 15+ godina u B2B komercijalnom liderstvu, 400+ obučenih profesionalaca]",
+        testimonials: [
+          "[Izjava klijenta — čeka se saglasnost]",
+          "[Izjava klijenta — čeka se saglasnost]",
+          "[Izjava klijenta — čeka se saglasnost]"
+        ]
+      },
+      contact: {
+        eyebrow: "KONTAKT",
+        heading: "Spreman da AI konačno proradi?",
+        ctaPrimary: "Zakaži poziv",
+        ctaSecondary: "Pogledaj kurs"
+      },
+      footer: {
+        linkedin: "LinkedIn",
+        builtIn: "Napravljeno u Belgiji i Srbiji."
+      }
+    }
+  };
+
+  var state = { lang: "en" };
+
+  function t(path){
+    return path.split(".").reduce(function(obj, key){
+      return (obj && obj[key] !== undefined) ? obj[key] : null;
+    }, translations[state.lang]);
+  }
+
+  // ---------------------------------------------------------------
+  // Dynamic template rendering for repeated blocks (cards, pillars,
+  // steps, testimonials). Static [data-i18n] text nodes are handled
+  // separately by applyStaticText().
+  // ---------------------------------------------------------------
+
+  function gapIconSVG(){
+    // Restrained thin-outline mark: circle + horizontal dash
+    return '<svg class="gap-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">' +
+      '<circle cx="15" cy="15" r="13.5" stroke="#3A4038" stroke-width="1"/>' +
+      '<line x1="9" y1="15" x2="21" y2="15" stroke="#6B7A65" stroke-width="1"/>' +
+      '</svg>';
+  }
+
+  function renderGap(){
+    var grid = document.getElementById("gap-grid");
+    var cards = t("gap.cards") || [];
+    grid.innerHTML = cards.map(function(card){
+      return '<div class="gap-card">' +
+        gapIconSVG() +
+        '<p class="lead">' + card.lead + '</p>' +
+        '<p class="support">' + card.support + '</p>' +
+        '</div>';
+    }).join("");
+  }
+
+  function renderPillars(){
+    var wrap = document.getElementById("pillars");
+    var pillars = t("services.pillars") || [];
+    wrap.innerHTML = pillars.map(function(pillar, i){
+      var isPrimary = i === 0; // AI pillar leads, visually emphasized
+      var items = pillar.items.map(function(item){ return "<li>" + item + "</li>"; }).join("");
+      return '<div class="pillar' + (isPrimary ? " pillar--primary" : "") + '">' +
+        '<span class="pillar-index">' + pillar.index + '</span>' +
+        '<h3>' + pillar.title + '</h3>' +
+        '<ul class="pillar-items">' + items + '</ul>' +
+        '</div>';
+    }).join("");
+  }
+
+  function renderApproachSteps(){
+    var wrap = document.getElementById("approach-steps");
+    var steps = t("approach.steps") || [];
+    wrap.innerHTML = steps.map(function(step){
+      return '<div class="approach-step">' +
+        '<span class="num">' + step.num + '</span>' +
+        '<h3>' + step.title + '</h3>' +
+        '<p>' + step.body + '</p>' +
+        '</div>';
+    }).join("");
+  }
+
+  function renderTestimonials(){
+    var wrap = document.getElementById("testimonials");
+    var items = t("about.testimonials") || [];
+    wrap.innerHTML = items.map(function(text){
+      return '<div class="testimonial">' + text + '</div>';
+    }).join("");
+  }
+
+  function applyStaticText(){
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var value = t(el.getAttribute("data-i18n"));
+      if (value !== null) { el.textContent = value; }
+    });
+  }
+
+  function setLangButtons(){
+    var isEn = state.lang === "en";
+    [["lang-en", isEn], ["lang-en-footer", isEn], ["lang-sr", !isEn], ["lang-sr-footer", !isEn]].forEach(function(pair){
+      var el = document.getElementById(pair[0]);
+      if (el) el.setAttribute("aria-pressed", String(pair[1]));
+    });
+  }
+
+  function render(){
+    document.documentElement.lang = state.lang;
+    applyStaticText();
+    renderGap();
+    renderPillars();
+    renderApproachSteps();
+    renderTestimonials();
+    setLangButtons();
+  }
+
+  function setLang(lang){
+    if (lang !== "en" && lang !== "sr") return;
+    if (state.lang === lang) return;
+    state.lang = lang;
+    render();
+  }
+
+  ["lang-en", "lang-en-footer"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function(){ setLang("en"); });
+  });
+  ["lang-sr", "lang-sr-footer"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function(){ setLang("sr"); });
+  });
+
+  // ---------------------------------------------------------------
+  // Nav scroll state + mobile menu
+  // ---------------------------------------------------------------
+  var navEl = document.getElementById("site-nav");
+  function onScroll(){
+    if (window.scrollY > 12) navEl.classList.add("is-scrolled");
+    else navEl.classList.remove("is-scrolled");
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var navToggle = document.getElementById("nav-toggle");
+  var navRight = document.getElementById("nav-right");
+  navToggle.addEventListener("click", function(){
+    var isOpen = navRight.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  navRight.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click", function(){
+      navRight.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
