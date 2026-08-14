@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Zelen — AI &amp; RevOps Consultancy</title>
-<meta name="description" content="Zelen helps commercial teams — sales, marketing, RevOps — actually put AI to work. Training, implementation, and systems that stick." />
+<title id="meta-title">Zelen — AI, RevOps i uređeni podaci za B2B komercijalu</title>
+<meta id="meta-description" name="description" content="Zelen pomaže srpskim B2B firmama da AI stvarno proradi u prodaji i marketingu — implementacija, ne još jedan kurs. Zakaži besplatnu dijagnostiku." />
+
+<meta id="og-title" property="og:title" content="Zelen — AI, RevOps i uređeni podaci za B2B komercijalu" />
+<meta id="og-description" property="og:description" content="Zelen pomaže srpskim B2B firmama da AI stvarno proradi u prodaji i marketingu — implementacija, ne još jedan kurs." />
+<meta property="og:type" content="website" />
+<meta id="og-locale" property="og:locale" content="sr_RS" />
+<!-- TODO: og:image (brand social share asset) -->
+<!-- TODO: og:url once the production domain is set -->
 
 <!-- Outfit, weight 300 (Light) only, per brand direction -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,8 +26,9 @@
     --slate:#3A4038;
     --sage:#6B7A65;
     --mist:#A8B89E;
+    --on-dark-body:#C9CBC3;
 
-    --nav-height:84px;
+    --nav-height:80px;
     --container:1160px;
   }
 
@@ -29,6 +37,9 @@
   html{
     scroll-behavior:smooth;
     scroll-padding-top:var(--nav-height);
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
   }
 
   body{
@@ -42,10 +53,14 @@
   }
 
   img{ max-width:100%; display:block; }
-
   a{ color:inherit; text-decoration:none; }
-
   ul{ list-style:none; margin:0; padding:0; }
+  button{ font-family:inherit; }
+
+  :focus-visible{
+    outline:2px solid var(--mist);
+    outline-offset:3px;
+  }
 
   .container{
     max-width:var(--container);
@@ -61,7 +76,6 @@
     color:var(--sage);
     margin-bottom:18px;
   }
-
   .eyebrow--onyx{ color:var(--mist); }
 
   h1,h2,h3{
@@ -69,8 +83,17 @@
     margin:0;
     letter-spacing:-0.01em;
   }
-
   p{ margin:0; }
+
+  .visually-hidden{
+    position:absolute;
+    width:1px; height:1px;
+    padding:0; margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
 
   /* ---------- Buttons ---------- */
   .btn{
@@ -112,24 +135,33 @@
     border-color:var(--slate);
   }
   .btn-on-dark.btn-secondary:hover{ border-color:var(--mist); }
+  .btn:disabled{ opacity:0.55; cursor:not-allowed; }
+
+  .quiet-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:0.95rem;
+    color:var(--mist);
+    border-bottom:1px solid transparent;
+    transition:border-color .25s ease, opacity .25s ease;
+  }
+  .quiet-link:hover{ border-bottom-color:var(--mist); }
+  .quiet-link--onyx{ color:var(--sage); }
+  .quiet-link--onyx:hover{ border-bottom-color:var(--sage); }
 
   /* ---------- Nav ---------- */
   .nav{
-    position:fixed;
-    top:0; left:0; right:0;
+    position:sticky;
+    top:0;
     height:var(--nav-height);
     display:flex;
     align-items:center;
     z-index:1000;
-    background:rgba(240,239,234,0);
-    border-bottom:1px solid transparent;
-    transition:background-color .3s ease, border-color .3s ease;
-  }
-  .nav.is-scrolled{
-    background:rgba(240,239,234,0.92);
+    background:rgba(14,15,13,0.94);
     -webkit-backdrop-filter:blur(10px);
     backdrop-filter:blur(10px);
-    border-bottom-color:var(--slate);
+    border-bottom:1px solid var(--slate);
   }
   .nav-inner{
     width:100%;
@@ -138,45 +170,56 @@
     justify-content:space-between;
   }
   .logo{
-    font-size:1.25rem;
-    letter-spacing:0.04em;
+    font-size:1.2rem;
+    letter-spacing:0.05em;
+    color:var(--warm-white);
     display:flex;
     align-items:center;
     gap:10px;
   }
-  /* SVG LOGO PLACEHOLDER: swap the text wordmark below for the brand SVG mark when available */
+  /* TODO: node-Z SVG — replace text wordmark with brand mark asset when available */
   .logo-mark{
-    width:22px; height:22px;
-    border:1px solid var(--onyx);
-    border-radius:50%;
+    width:24px; height:24px;
+    border:1px solid var(--mist);
+    border-radius:6px;
     flex:0 0 auto;
+    position:relative;
+  }
+  .logo-mark::before{
+    content:"";
+    position:absolute;
+    top:50%; left:50%;
+    width:10px; height:10px;
+    border:1px solid var(--mist);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
   }
 
   .nav-right{
     display:flex;
     align-items:center;
-    gap:40px;
+    gap:36px;
   }
   .nav-links{
     display:flex;
     align-items:center;
-    gap:36px;
+    gap:32px;
   }
   .nav-links a{
-    font-size:0.92rem;
+    font-size:0.9rem;
     letter-spacing:0.01em;
-    position:relative;
+    color:var(--on-dark-body);
     padding-bottom:4px;
     border-bottom:1px solid transparent;
     transition:border-color .25s ease, color .25s ease;
   }
-  .nav-links a:hover{ border-bottom-color:var(--slate); }
+  .nav-links a:hover{ color:var(--warm-white); border-bottom-color:var(--slate); }
 
   .lang-toggle{
     display:flex;
     align-items:center;
     gap:6px;
-    font-size:0.85rem;
+    font-size:0.82rem;
     letter-spacing:0.06em;
   }
   .lang-toggle button{
@@ -184,17 +227,21 @@
     border:none;
     font-family:inherit;
     font-weight:300;
-    font-size:0.85rem;
+    font-size:0.82rem;
     letter-spacing:0.06em;
     color:var(--sage);
     cursor:pointer;
     padding:4px 2px;
   }
   .lang-toggle button[aria-pressed="true"]{
-    color:var(--onyx);
-    border-bottom:1px solid var(--onyx);
+    color:var(--warm-white);
+    border-bottom:1px solid var(--mist);
   }
   .lang-toggle .sep{ color:var(--slate); }
+  .footer .lang-toggle button{ color:var(--sage); }
+  .footer .lang-toggle button[aria-pressed="true"]{ color:var(--onyx); border-bottom-color:var(--onyx); }
+
+  .nav-cta{ padding:11px 22px; font-size:0.86rem; }
 
   .nav-toggle{
     display:none;
@@ -214,7 +261,7 @@
     display:block;
     width:18px;
     height:1px;
-    background:var(--onyx);
+    background:var(--warm-white);
     position:relative;
     transition:transform .25s ease, opacity .25s ease;
   }
@@ -222,118 +269,167 @@
   .nav-toggle span::after{ position:absolute; top:6px; }
 
   /* ---------- Sections (shared) ---------- */
-  section{ padding:128px 0; }
+  section{ padding:120px 0; }
   .section-head{
     max-width:640px;
-    margin-bottom:64px;
+    margin-bottom:56px;
   }
   .section-head h2{
     font-size:clamp(1.9rem, 3.4vw, 2.6rem);
   }
 
-  /* ---------- Hero ---------- */
-  .hero{
-    padding-top:calc(var(--nav-height) + 96px);
-    padding-bottom:120px;
+  /* Content is visible by default (no-JS / slow-JS safe). JS may add
+     .reveal-pending to elements confirmed off-screen at load, then
+     remove it (via .is-visible) once scrolled into view. */
+  [data-reveal].reveal-pending{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
   }
-  .hero-inner{
-    max-width:820px;
+  [data-reveal].reveal-pending.is-visible{
+    opacity:1;
+    transform:translateY(0);
   }
-  .hero h1{
-    font-size:clamp(2.4rem, 5.4vw, 4.1rem);
-    line-height:1.12;
-  }
-  .hero p.subhead{
-    margin-top:28px;
-    font-size:clamp(1.05rem, 1.6vw, 1.25rem);
-    color:var(--charcoal);
-    max-width:600px;
-  }
-  .hero-ctas{
-    margin-top:44px;
-    display:flex;
-    gap:18px;
-    flex-wrap:wrap;
-  }
-  .hero-rule{
-    margin-top:96px;
-    border:none;
-    border-top:1px solid var(--slate);
+  @media (prefers-reduced-motion: reduce){
+    [data-reveal].reveal-pending{ opacity:1; transform:none; transition:none; }
   }
 
-  /* ---------- The Gap ---------- */
-  .gap-grid{
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:var(--onyx);
+    color:var(--warm-white);
+    padding-top:104px;
+    padding-bottom:112px;
+    overflow:hidden;
+  }
+  .hero-motif{
+    position:absolute;
+    top:0; right:0;
+    width:52%;
+    height:100%;
+    opacity:0.35;
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    max-width:760px;
+  }
+  .hero .eyebrow{ color:var(--mist); }
+  .hero h1{
+    font-size:clamp(2.3rem, 5.2vw, 3.9rem);
+    line-height:1.15;
+  }
+  .hero p.subhead{
+    margin-top:26px;
+    font-size:clamp(1.05rem, 1.6vw, 1.2rem);
+    color:var(--on-dark-body);
+    max-width:560px;
+    line-height:1.6;
+  }
+  .hero-ctas{
+    margin-top:40px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+  }
+
+  /* ---------- Problems ---------- */
+  .problems-grid{
     display:grid;
-    grid-template-columns:repeat(4, 1fr);
+    grid-template-columns:repeat(3, 1fr);
     gap:1px;
     background:var(--slate);
     border:1px solid var(--slate);
   }
-  .gap-card{
+  .problem-card{
     background:var(--warm-white);
-    padding:36px 30px;
+    padding:38px 32px;
     display:flex;
     flex-direction:column;
-    gap:18px;
+    gap:16px;
   }
-  .gap-mark{
-    width:30px; height:30px;
-  }
-  .gap-card .lead{
-    font-size:1.05rem;
+  .problem-mark{ width:26px; height:26px; }
+  .problem-card .lead{
+    font-size:1.08rem;
     color:var(--onyx);
     line-height:1.4;
   }
-  .gap-card .support{
-    font-size:0.9rem;
+  .problem-card .support{
+    font-size:0.92rem;
     color:var(--sage);
+    line-height:1.55;
+  }
+
+  /* ---------- Pivot ---------- */
+  .pivot{
+    background:var(--charcoal);
+    color:var(--warm-white);
+    text-align:center;
+  }
+  .pivot-inner{
+    max-width:760px;
+    margin:0 auto;
+  }
+  .pivot p.lead{
+    font-size:clamp(1.2rem, 2.2vw, 1.55rem);
+    line-height:1.6;
+    color:var(--warm-white);
+  }
+  .pivot-ctas{
+    margin-top:40px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+  }
+  .pivot-reassurance{
+    font-size:0.88rem;
+    color:var(--mist);
   }
 
   /* ---------- Services ---------- */
   .services-framing{
-    max-width:640px;
-    margin-top:20px;
+    max-width:620px;
+    margin-top:18px;
     color:var(--charcoal);
     font-size:1.02rem;
+    line-height:1.6;
   }
   .pillars{
-    margin-top:64px;
+    margin-top:60px;
     display:grid;
-    grid-template-columns:1.15fr 1fr 1fr;
+    grid-template-columns:repeat(3, 1fr);
     gap:24px;
   }
   .pillar{
-    padding:40px 32px;
+    padding:38px 30px;
     border:1px solid var(--slate);
+    background:var(--warm-white);
     display:flex;
     flex-direction:column;
-    gap:24px;
-  }
-  .pillar--primary{
-    background:var(--charcoal);
-    color:var(--warm-white);
-    border-color:var(--charcoal);
+    gap:20px;
   }
   .pillar-index{
     font-size:0.75rem;
     letter-spacing:0.28em;
     color:var(--sage);
   }
-  .pillar--primary .pillar-index{ color:var(--mist); }
-  .pillar h3{
-    font-size:1.5rem;
-  }
-  .pillar-items li{
-    padding:12px 0;
-    border-top:1px solid var(--slate);
-    font-size:0.94rem;
+  .pillar h3{ font-size:1.4rem; }
+  .pillar p{
+    font-size:0.95rem;
+    line-height:1.65;
     color:var(--charcoal);
+    flex:1;
   }
-  .pillar--primary .pillar-items li{
-    border-top-color:rgba(168,184,158,0.28);
-    color:var(--warm-white);
+  .pillar-link{
+    font-size:0.88rem;
+    color:var(--sage);
+    border-bottom:1px solid transparent;
+    align-self:flex-start;
   }
-  .pillar-items li:first-child{ border-top:none; padding-top:0; }
+  .pillar-link:hover{ border-bottom-color:var(--sage); color:var(--onyx); }
 
   /* ---------- Approach (Onyx anchor section) ---------- */
   .approach{
@@ -344,34 +440,59 @@
   .approach-steps{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
-    gap:48px;
+    gap:44px;
   }
   .approach-step{
-    padding-top:28px;
+    padding-top:26px;
     border-top:1px solid var(--slate);
   }
   .approach-step .num{
-    font-size:0.9rem;
+    font-size:0.88rem;
     letter-spacing:0.1em;
     color:var(--mist);
     display:block;
-    margin-bottom:22px;
+    margin-bottom:20px;
   }
-  .approach-step h3{
-    font-size:1.4rem;
-    margin-bottom:16px;
-  }
+  .approach-step h3{ font-size:1.35rem; margin-bottom:14px; }
   .approach-step p{
-    color:#C9CBC3;
-    font-size:0.98rem;
-    line-height:1.6;
+    color:var(--on-dark-body);
+    font-size:0.96rem;
+    line-height:1.65;
+  }
+
+  /* ---------- Education ---------- */
+  .education{
+    padding:88px 0;
+  }
+  .education-card{
+    border:1px solid var(--slate);
+    padding:48px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:48px;
+    flex-wrap:wrap;
+  }
+  .education-copy{ max-width:520px; }
+  .education-copy h2{ font-size:clamp(1.5rem, 2.6vw, 2rem); }
+  .education-copy p{
+    margin-top:16px;
+    color:var(--charcoal);
+    font-size:1rem;
+    line-height:1.65;
+  }
+  .education-ctas{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    flex:0 0 auto;
   }
 
   /* ---------- About ---------- */
   .about-grid{
     display:grid;
     grid-template-columns:0.85fr 1.15fr;
-    gap:72px;
+    gap:64px;
     align-items:start;
   }
   .portrait{
@@ -388,10 +509,52 @@
     padding:24px;
   }
   .about-bio p{
-    font-size:1.1rem;
-    line-height:1.7;
+    font-size:1.08rem;
+    line-height:1.75;
     color:var(--charcoal);
   }
+  .about-bio .todo-note{
+    display:block;
+    margin-top:18px;
+    font-size:0.82rem;
+    color:var(--sage);
+    letter-spacing:0.01em;
+  }
+
+  .stats{
+    margin-top:64px;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:48px;
+    padding-top:40px;
+    border-top:1px solid var(--slate);
+  }
+  .stat-number{
+    font-size:clamp(2.6rem, 5vw, 3.4rem);
+    line-height:1;
+    color:var(--onyx);
+  }
+  .stat-label{
+    margin-top:10px;
+    font-size:0.88rem;
+    color:var(--sage);
+    max-width:180px;
+  }
+  .locations-label{
+    font-size:0.78rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--sage);
+    margin-bottom:14px;
+  }
+  .locations-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px 28px;
+    font-size:0.98rem;
+    color:var(--charcoal);
+  }
+
   .testimonials{
     margin-top:56px;
     display:grid;
@@ -400,52 +563,173 @@
   }
   .testimonial{
     border:1px solid var(--slate);
-    padding:28px;
+    padding:26px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .testimonial .quote{
     font-size:0.92rem;
     color:var(--sage);
-    font-style:normal;
+    line-height:1.6;
+  }
+  .testimonial .who{
+    font-size:0.85rem;
+    color:var(--onyx);
+  }
+  .testimonial .who span{
+    display:block;
+    color:var(--sage);
+    font-size:0.8rem;
+    margin-top:2px;
   }
 
   /* ---------- Contact ---------- */
-  .contact{
-    text-align:center;
-  }
+  .contact{ text-align:center; }
   .contact .section-head{
-    margin:0 auto 48px;
+    margin:0 auto 40px;
     max-width:620px;
   }
   .contact .eyebrow{ margin-left:auto; margin-right:auto; }
-  .contact-ctas{
+  .contact-subhead{
+    margin-top:18px;
+    font-size:1.02rem;
+    color:var(--charcoal);
+    line-height:1.6;
+  }
+
+  .contact-form{
+    margin:48px auto 0;
+    max-width:640px;
+    text-align:left;
+    border:1px solid var(--slate);
+    padding:44px;
+  }
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .form-field{
+    margin-bottom:22px;
     display:flex;
-    justify-content:center;
-    gap:18px;
+    flex-direction:column;
+    gap:8px;
+  }
+  .form-field label{
+    font-size:0.84rem;
+    letter-spacing:0.02em;
+    color:var(--charcoal);
+  }
+  .form-field .optional{ color:var(--sage); }
+  .form-field input,
+  .form-field textarea{
+    font-family:inherit;
+    font-weight:300;
+    font-size:0.98rem;
+    padding:13px 14px;
+    border:1px solid var(--slate);
+    border-radius:2px;
+    background:var(--warm-white);
+    color:var(--onyx);
+  }
+  .form-field input:focus,
+  .form-field textarea:focus{
+    outline:2px solid var(--onyx);
+    outline-offset:1px;
+  }
+  .form-field textarea{ resize:vertical; min-height:96px; }
+  .field-error{
+    display:none;
+    font-size:0.8rem;
+    color:#8a3b2f;
+  }
+  .field-error.is-visible{ display:block; }
+  .form-field.has-error input,
+  .form-field.has-error textarea{ border-color:#8a3b2f; }
+
+  .consent-row{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin:28px 0 8px;
+  }
+  .consent-row input{ margin-top:4px; flex:0 0 auto; }
+  .consent-row label{
+    font-size:0.86rem;
+    line-height:1.55;
+    color:var(--charcoal);
+  }
+  .consent-row .todo-inline{ color:var(--sage); }
+
+  .form-ctas{
+    display:flex;
     flex-wrap:wrap;
+    gap:14px;
+    margin-top:24px;
+  }
+  .form-status{
+    margin-top:18px;
+    font-size:0.88rem;
+    color:var(--charcoal);
+    display:none;
+  }
+  .form-status.is-visible{ display:block; }
+  .form-endpoint-note{
+    margin-top:14px;
+    font-size:0.76rem;
+    color:var(--sage);
+    line-height:1.5;
   }
 
   /* ---------- Footer ---------- */
-  footer{
+  .footer{
     border-top:1px solid var(--slate);
-    padding:40px 0;
+    padding:44px 0;
   }
-  .footer-inner{
+  .footer-top{
     display:flex;
-    align-items:center;
+    align-items:flex-start;
     justify-content:space-between;
     flex-wrap:wrap;
-    gap:20px;
-    font-size:0.85rem;
+    gap:28px;
+  }
+  .footer-brand .logo{ color:var(--onyx); }
+  .footer-brand .logo-mark{ border-color:var(--onyx); }
+  .footer-brand .logo-mark::before{ border-color:var(--onyx); }
+  .footer-descriptor{
+    margin-top:8px;
+    font-size:0.76rem;
+    letter-spacing:0.2em;
     color:var(--sage);
   }
   .footer-links{
     display:flex;
     align-items:center;
+    gap:22px;
+    flex-wrap:wrap;
+    font-size:0.88rem;
+    color:var(--sage);
+  }
+  .footer-links a:hover{ color:var(--onyx); }
+  .footer-bottom{
+    margin-top:36px;
+    padding-top:24px;
+    border-top:1px solid var(--slate);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    font-size:0.82rem;
+    color:var(--sage);
+  }
+  .footer-legal{
+    display:flex;
     gap:20px;
     flex-wrap:wrap;
   }
-  .footer-links a:hover{ color:var(--onyx); }
-  .footer-note{
-    color:var(--sage);
-  }
+  .footer-legal a:hover{ color:var(--onyx); }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 980px){
@@ -453,25 +737,27 @@
     .about-grid{ grid-template-columns:1fr; }
     .approach-steps{ grid-template-columns:1fr; gap:36px; }
     .testimonials{ grid-template-columns:1fr; }
-    .gap-grid{ grid-template-columns:repeat(2, 1fr); }
+    .problems-grid{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:1fr; gap:28px; }
+    .education-card{ flex-direction:column; align-items:flex-start; }
+    .hero-motif{ width:70%; opacity:0.22; }
   }
 
   @media (max-width: 720px){
-    section{ padding:88px 0; }
-    .container{ padding:0 22px; }
-    .gap-grid{ grid-template-columns:1fr; }
+    section{ padding:80px 0; }
+    .container{ padding:0 20px; }
 
     .nav-toggle{ display:flex; }
     .nav-right{
       position:fixed;
       top:var(--nav-height);
       left:0; right:0;
-      background:var(--warm-white);
+      background:var(--onyx);
       border-bottom:1px solid var(--slate);
       flex-direction:column;
       align-items:flex-start;
       gap:0;
-      padding:8px 22px 28px;
+      padding:8px 20px 28px;
       transform:translateY(-8px);
       opacity:0;
       pointer-events:none;
@@ -494,15 +780,22 @@
       border-bottom:1px solid var(--slate);
     }
     .lang-toggle{ margin-top:18px; }
+    .nav-cta{ margin-top:18px; width:100%; }
 
-    .hero{ padding-top:calc(var(--nav-height) + 56px); }
-    .hero-ctas{ flex-direction:column; align-items:stretch; }
+    .hero{ padding-top:64px; }
     .hero-ctas .btn{ width:100%; }
 
-    .contact-ctas{ flex-direction:column; align-items:stretch; }
-    .contact-ctas .btn{ width:100%; }
+    .pivot-ctas .btn{ width:100%; }
 
-    .footer-inner{ flex-direction:column; align-items:flex-start; }
+    .education-ctas{ width:100%; }
+    .education-ctas .btn{ width:100%; }
+
+    .contact-form{ padding:28px; }
+    .form-row{ grid-template-columns:1fr; }
+    .form-ctas .btn{ width:100%; }
+
+    .footer-top{ flex-direction:column; }
+    .footer-bottom{ flex-direction:column; align-items:flex-start; }
   }
 </style>
 </head>
@@ -512,27 +805,29 @@
 <header class="nav" id="site-nav">
   <div class="container nav-inner">
     <a class="logo" href="#top" aria-label="Zelen — home">
-      <!-- SVG LOGO PLACEHOLDER: replace .logo-mark + text with final brand SVG -->
+      <!-- TODO: node-Z SVG — replace mark below with final brand asset -->
       <span class="logo-mark" aria-hidden="true"></span>
-      <span data-i18n="nav.logo">Zelen</span>
+      <span data-i18n="nav.logo">ZELEN</span>
     </a>
 
     <div class="nav-right" id="nav-right">
       <nav class="nav-links" aria-label="Primary">
-        <a href="#gap" data-i18n="nav.literacy">AI Literacy</a>
-        <a href="#services" data-i18n="nav.services">Services</a>
-        <a href="#approach" data-i18n="nav.approach">Approach</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#services" data-i18n="nav.services">Usluge</a>
+        <a href="#education" data-i18n="nav.education">Edukacija</a>
+        <a href="#about" data-i18n="nav.about">O nama</a>
+        <a href="#contact" data-i18n="nav.contact">Kontakt</a>
       </nav>
 
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+      <div class="lang-toggle" role="group" aria-label="Jezik / Language">
+        <button type="button" id="lang-sr" aria-pressed="true">SR</button>
         <span class="sep">|</span>
-        <button type="button" id="lang-sr" aria-pressed="false">SR</button>
+        <button type="button" id="lang-en" aria-pressed="false">EN</button>
       </div>
+
+      <a class="btn btn-on-dark btn-primary nav-cta" href="#contact" data-i18n="nav.cta">Zakaži dijagnostiku</a>
     </div>
 
-    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-right">
+    <button class="nav-toggle" id="nav-toggle" aria-label="Otvori meni" aria-expanded="false" aria-controls="nav-right">
       <span></span>
     </button>
   </div>
@@ -542,32 +837,52 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="hero">
+    <svg class="hero-motif" viewBox="0 0 500 600" fill="none" aria-hidden="true">
+      <circle cx="360" cy="120" r="3" fill="#A8B89E"/>
+      <circle cx="430" cy="210" r="3" fill="#A8B89E"/>
+      <circle cx="330" cy="290" r="3" fill="#A8B89E"/>
+      <circle cx="420" cy="380" r="3" fill="#A8B89E"/>
+      <circle cx="300" cy="450" r="3" fill="#A8B89E"/>
+      <circle cx="460" cy="470" r="3" fill="#A8B89E"/>
+      <line x1="360" y1="120" x2="430" y2="210" stroke="#3A4038" stroke-width="1"/>
+      <line x1="430" y1="210" x2="330" y2="290" stroke="#3A4038" stroke-width="1"/>
+      <line x1="330" y1="290" x2="420" y2="380" stroke="#3A4038" stroke-width="1" stroke-dasharray="3 5"/>
+      <line x1="420" y1="380" x2="300" y2="450" stroke="#3A4038" stroke-width="1"/>
+      <line x1="420" y1="380" x2="460" y2="470" stroke="#3A4038" stroke-width="1"/>
+    </svg>
     <div class="container hero-inner">
-      <h1 data-i18n="hero.headline">AI is the new digital literacy. Most teams aren't fluent yet.</h1>
-      <p class="subhead" data-i18n="hero.subhead">We help commercial teams — sales, marketing, RevOps — actually put AI to work. Starting with the skills, ending with systems that stick.</p>
+      <span class="eyebrow eyebrow--onyx">AI · REVOPS · GROWTH</span>
+      <h1 data-i18n="hero.h1">Da li tvoj tim koristi AI — ili samo kaže da koristi?</h1>
+      <p class="subhead" data-i18n="hero.subhead">Pomažem srpskim B2B firmama da AI stvarno prorade tamo gde se pravi novac: u prodaji i marketingu. Ne još jedan kurs — stvarna primena u tvom procesu.</p>
       <div class="hero-ctas">
-        <!-- COURSE LINK PLACEHOLDER: point to training/course page -->
-        <a class="btn btn-primary" href="#services" data-i18n="hero.ctaPrimary">Explore the training</a>
-        <!-- CAL.COM LINK PLACEHOLDER: replace # with booking URL -->
-        <a class="btn btn-secondary" href="#contact" data-i18n="hero.ctaSecondary">Book a call</a>
+        <a class="btn btn-on-dark btn-primary" href="#contact" data-i18n="hero.ctaPrimary">Zakaži besplatnu dijagnostiku</a>
+        <a class="quiet-link" href="#education" data-i18n="hero.ctaSecondary">Ili počni od obuke →</a>
       </div>
-    </div>
-    <div class="container">
-      <hr class="hero-rule" />
     </div>
   </section>
 
-  <!-- ============ THE GAP ============ -->
-  <section id="gap">
+  <!-- ============ PROBLEMS ============ -->
+  <section id="problems">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow" data-i18n="gap.eyebrow">THE GAP</span>
-        <h2 data-i18n="gap.heading">Everyone knows AI matters. Almost no one uses it well.</h2>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow" data-i18n="problems.eyebrow">PROBLEMI KOJE REŠAVAMO</span>
+        <h2 data-i18n="problems.heading">Ako ti ovo zvuči poznato</h2>
       </div>
     </div>
     <div class="container">
-      <div class="gap-grid" id="gap-grid">
-        <!-- gap cards injected via JS template using data-i18n paths gap.cards.N -->
+      <div class="problems-grid" id="problems-grid" data-reveal>
+        <!-- injected via JS: problems.cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PIVOT ============ -->
+  <section class="pivot" id="pivot">
+    <div class="container pivot-inner">
+      <p class="lead" data-i18n="pivot.text" data-reveal>Većina rukovodilaca sluti da bi tim mogao mnogo više s AI — ali ne ume da kaže šta tačno fali. Alati postoje, konkurencija tiho ubrzava, a tvoji ljudi se snalaze sami. To rešavam: stvarna primena AI u tvom komercijalnom procesu, usvojena od tima — ne ostavljena u otvorenom tabu.</p>
+      <div class="pivot-ctas">
+        <a class="btn btn-on-dark btn-primary" href="#contact" data-i18n="pivot.cta">Zakaži besplatnu dijagnostiku</a>
+        <p class="pivot-reassurance" data-i18n="pivot.reassurance">Besplatno i bez obaveze. Za 45 minuta znaš gde tačno curi vreme i novac.</p>
       </div>
     </div>
   </section>
@@ -575,14 +890,14 @@
   <!-- ============ SERVICES ============ -->
   <section id="services">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow" data-i18n="services.eyebrow">SERVICES</span>
-        <h2 data-i18n="services.heading">Three layers. One direction.</h2>
-        <p class="services-framing" data-i18n="services.framing">Clean data enables RevOps. RevOps makes AI meaningful. Most teams start with AI training — the rest follows.</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow" data-i18n="services.eyebrow">USLUGE</span>
+        <h2 data-i18n="services.heading">Implementacija, ne teorija</h2>
+        <p class="services-framing" data-i18n="services.framing">Tri stuba, jedan cilj: da AI stvarno proradi u tvom komercijalnom timu.</p>
       </div>
 
-      <div class="pillars" id="pillars">
-        <!-- pillar cards injected via JS template using data-i18n paths services.pillars.N -->
+      <div class="pillars" id="pillars" data-reveal>
+        <!-- injected via JS: services.pillars -->
       </div>
     </div>
   </section>
@@ -590,13 +905,32 @@
   <!-- ============ APPROACH (Onyx anchor section) ============ -->
   <section class="approach" id="approach">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow eyebrow--onyx" data-i18n="approach.eyebrow">APPROACH</span>
-        <h2 data-i18n="approach.heading">Start where the value is. Build as you go.</h2>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow eyebrow--onyx" data-i18n="approach.eyebrow">PRISTUP</span>
+        <h2 data-i18n="approach.heading">Kreni odakle je vrednost. Gradi u hodu.</h2>
       </div>
 
-      <div class="approach-steps" id="approach-steps">
-        <!-- step blocks injected via JS template using data-i18n paths approach.steps.N -->
+      <div class="approach-steps" id="approach-steps" data-reveal>
+        <!-- injected via JS: approach.steps -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION (secondary) ============ -->
+  <section class="education" id="education">
+    <div class="container">
+      <div class="education-card" data-reveal>
+        <div class="education-copy">
+          <span class="eyebrow" data-i18n="education.eyebrow">EDUKACIJA</span>
+          <h2 data-i18n="education.heading">Nisi još za implementaciju? Počni od obuke.</h2>
+          <p data-i18n="education.body">Praktične AI obuke za komercijalne timove i pojedince — ista logika, manji korak.</p>
+        </div>
+        <div class="education-ctas">
+          <!-- TODO: link kursa -->
+          <a class="btn btn-secondary" href="#" data-i18n="education.ctaPrimary">Pogledaj obuke</a>
+          <!-- TODO: link kursa / kontakt formular za timske obuke -->
+          <a class="quiet-link quiet-link--onyx" href="#contact" data-i18n="education.ctaSecondary">Pitaj za obuku za tvoj tim</a>
+        </div>
       </div>
     </div>
   </section>
@@ -604,21 +938,36 @@
   <!-- ============ ABOUT + SOCIAL PROOF ============ -->
   <section id="about">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow" data-i18n="about.eyebrow">ABOUT</span>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow" data-i18n="about.eyebrow">O MENI</span>
       </div>
 
       <div class="about-grid">
-        <!-- PORTRAIT PLACEHOLDER: replace with <img src="..." alt="Founder portrait"> -->
-        <div class="portrait" role="img" data-i18n="about.portraitAlt">Founder portrait — placeholder</div>
+        <div class="portrait" role="img" data-i18n="about.portraitAlt" data-reveal>Portret osnivača — TODO: obrađena fotografija</div>
 
-        <div class="about-bio">
-          <p data-i18n="about.bio">[Founder bio — 15+ years in B2B commercial leadership, 400+ professionals trained]</p>
+        <div class="about-bio" data-reveal>
+          <p data-i18n="about.bio">Radim direktno sa tobom — bez slojeva account menadžera. Iza toga stoji 15+ godina komercijalnog iskustva u B2B: vođenje prodajnih timova, gradnja pipeline-a i, poslednjih godina, uvođenje AI u svakodnevni rad komercijale.</p>
+          <span class="todo-note" data-i18n="about.nameTodo">TODO: puno ime i prezime osnivača (za prikaz uz portret)</span>
         </div>
       </div>
 
-      <div class="testimonials" id="testimonials">
-        <!-- testimonial placeholders injected via JS, no names invented -->
+      <div class="stats" data-reveal>
+        <div class="stat-block">
+          <div class="stat-number">400+</div>
+          <div class="stat-label" data-i18n="about.statLabel">profesionalaca obučeno</div>
+        </div>
+        <div class="locations-block">
+          <div class="locations-label" data-i18n="about.locationsLabel">LOKACIJE RADIONICA</div>
+          <div class="locations-list">
+            <span>Poslovna savršenost (Srbija)</span>
+            <span>De Hoorn (Leuven)</span>
+            <span>Zebrastraat (Gent)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonials" id="testimonials" data-reveal>
+        <!-- injected via JS: about.testimonials -->
       </div>
     </div>
   </section>
@@ -626,38 +975,103 @@
   <!-- ============ CONTACT ============ -->
   <section class="contact" id="contact">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow" data-i18n="contact.eyebrow">CONTACT</span>
-        <h2 data-i18n="contact.heading">Ready to make AI actually work?</h2>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow" data-i18n="contact.eyebrow">KONTAKT</span>
+        <h2 data-i18n="contact.heading">Zakaži besplatnu dijagnostiku</h2>
+        <p class="contact-subhead" data-i18n="contact.subhead">Za 45 minuta pokazujem gde tvoj komercijalni tim gubi vreme — i gde bi AI stvarno mogao da pomogne. Bez obaveze.</p>
       </div>
-      <div class="contact-ctas">
-        <!-- CAL.COM LINK PLACEHOLDER -->
-        <a class="btn btn-primary" href="#" data-i18n="contact.ctaPrimary">Book a call</a>
-        <!-- COURSE LINK PLACEHOLDER -->
-        <a class="btn btn-secondary" href="#" data-i18n="contact.ctaSecondary">See the course</a>
-      </div>
+
+      <!-- TODO: endpoint — form has no backend/service wired up yet -->
+      <!-- TODO: Cal.com link — if added, this form can be replaced/supplemented by direct booking -->
+      <form class="contact-form" id="contact-form" novalidate data-reveal>
+        <div class="form-row">
+          <div class="form-field" id="field-firstName">
+            <label for="firstName" data-i18n="contact.form.firstName">Ime</label>
+            <input type="text" id="firstName" name="firstName" autocomplete="given-name" required />
+            <span class="field-error" data-i18n="contact.form.errorRequired">Ovo polje je obavezno.</span>
+          </div>
+          <div class="form-field" id="field-lastName">
+            <label for="lastName" data-i18n="contact.form.lastName">Prezime</label>
+            <input type="text" id="lastName" name="lastName" autocomplete="family-name" required />
+            <span class="field-error" data-i18n="contact.form.errorRequired">Ovo polje je obavezno.</span>
+          </div>
+        </div>
+
+        <div class="form-field" id="field-email">
+          <label for="email" data-i18n="contact.form.email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+          <span class="field-error" data-i18n="contact.form.errorEmail">Unesi ispravnu email adresu.</span>
+        </div>
+
+        <div class="form-field" id="field-phone">
+          <label for="phone"><span data-i18n="contact.form.phone">Telefon</span> <span class="optional" data-i18n="contact.form.optional">(opciono)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" />
+        </div>
+
+        <div class="form-field" id="field-message">
+          <label for="message"><span data-i18n="contact.form.message">Poruka</span> <span class="optional" data-i18n="contact.form.optional">(opciono)</span></label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+
+        <div class="consent-row" id="field-gdpr">
+          <input type="checkbox" id="gdpr" name="gdpr" required />
+          <!-- TODO: finalan GDPR tekst pre lansiranja — obavezno pre launcha -->
+          <label for="gdpr" data-i18n="contact.form.gdpr">Slažem se da Zelen obradi moje podatke isključivo radi kontakta povodom ovog upita. <span class="todo-inline">(TODO: finalan GDPR tekst i link ka politici privatnosti pre lansiranja)</span></label>
+        </div>
+        <span class="field-error" id="gdpr-error" data-i18n="contact.form.errorGdpr">Potrebna je saglasnost da bismo mogli da te kontaktiramo.</span>
+
+        <input type="hidden" name="intent" id="intent" value="dijagnostika" />
+
+        <div class="form-ctas">
+          <button type="submit" class="btn btn-primary" id="submit-diagnostic" data-i18n="contact.form.ctaPrimary">Zakaži dijagnostiku</button>
+          <button type="submit" class="btn btn-secondary" id="submit-training" data-i18n="contact.form.ctaSecondary">Pitaj za obuku</button>
+        </div>
+
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="form-endpoint-note" data-i18n="contact.form.endpointNote">TODO: forma još nije povezana sa servisom za slanje (backend endpoint ili npr. Cal.com/Formspree webhook) — poveži pre lansiranja.</p>
+      </form>
     </div>
   </section>
 
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer>
-  <div class="container footer-inner">
-    <span data-i18n="nav.logo">Zelen</span>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#top" aria-label="Zelen — home">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span data-i18n="nav.logo">ZELEN</span>
+        </a>
+        <div class="footer-descriptor">AI · REVOPS · GROWTH</div>
+      </div>
 
-    <div class="footer-links">
-      <a href="https://zelen.be" target="_blank" rel="noopener">zelen.be</a>
-      <!-- LINKEDIN URL PLACEHOLDER -->
-      <a href="#" target="_blank" rel="noopener" data-i18n="footer.linkedin">LinkedIn</a>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" id="lang-en-footer" aria-pressed="true">EN</button>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#services" data-i18n="nav.services">Usluge</a>
+        <a href="#education" data-i18n="nav.education">Edukacija</a>
+        <a href="#about" data-i18n="nav.about">O nama</a>
+        <a href="#contact" data-i18n="nav.contact">Kontakt</a>
+        <!-- TODO: LinkedIn URL -->
+        <a href="#" target="_blank" rel="noopener" data-i18n="footer.linkedin">LinkedIn</a>
+      </nav>
+
+      <div class="lang-toggle" role="group" aria-label="Jezik / Language">
+        <button type="button" id="lang-sr-footer" aria-pressed="true">SR</button>
         <span class="sep">|</span>
-        <button type="button" id="lang-sr-footer" aria-pressed="false">SR</button>
+        <button type="button" id="lang-en-footer" aria-pressed="false">EN</button>
       </div>
     </div>
 
-    <span class="footer-note" data-i18n="footer.builtIn">Built in Belgium &amp; Serbia.</span>
+    <div class="footer-bottom">
+      <span id="footer-copyright">© 2026 Zelen.</span>
+      <div class="footer-legal">
+        <!-- TODO: Privacy policy URL -->
+        <a href="#" data-i18n="footer.privacy">Privatnost</a>
+        <!-- TODO: Terms/legal URL -->
+        <a href="#" data-i18n="footer.legal">Uslovi korišćenja</a>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -666,129 +1080,65 @@
   "use strict";
 
   // ---------------------------------------------------------------
-  // Translations. Language state kept in memory only (no localStorage)
+  // Translations. SR is default and primary. Language state kept in
+  // memory only (no localStorage/cookies).
   // ---------------------------------------------------------------
   var translations = {
-    en: {
-      nav: {
-        logo: "Zelen",
-        literacy: "AI Literacy",
-        services: "Services",
-        approach: "Approach",
-        contact: "Contact"
-      },
-      hero: {
-        headline: "AI is the new digital literacy. Most teams aren’t fluent yet.",
-        subhead: "We help commercial teams — sales, marketing, RevOps — actually put AI to work. Starting with the skills, ending with systems that stick.",
-        ctaPrimary: "Explore the training",
-        ctaSecondary: "Book a call"
-      },
-      gap: {
-        eyebrow: "THE GAP",
-        heading: "Everyone knows AI matters. Almost no one uses it well.",
-        cards: [
-          { lead: "“We know AI matters, but our team doesn’t actually use it.”", support: "Tools sit open in a tab and get ignored." },
-          { lead: "“Everyone prompts differently, nothing is repeatable.”", support: "No shared standard, no reliable output." },
-          { lead: "“Our data is a mess, so AI gives us garbage.”", support: "Scattered sources, a messy CRM." },
-          { lead: "“We tried tools, but nothing stuck.”", support: "No process, no adoption, no results." }
-        ]
-      },
-      services: {
-        eyebrow: "SERVICES",
-        heading: "Three layers. One direction.",
-        framing: "Clean data enables RevOps. RevOps makes AI meaningful. Most teams start with AI training — the rest follows.",
-        pillars: [
-          {
-            index: "01",
-            title: "AI",
-            items: ["Courses & training (AI foundations, prompt engineering, custom assistants, vibe-coding)", "AI audit", "AI implementation", "AI reporting"]
-          },
-          {
-            index: "02",
-            title: "RevOps",
-            items: ["Training", "RevOps assessment", "Process implementation", "Reporting matrix & KPIs", "Marketing ↔ Sales alignment (handoff rules, lead definitions)", "CRM setup & optimization (pipeline, automation, lead routing)"]
-          },
-          {
-            index: "03",
-            title: "Data Management",
-            items: ["Data audit & health check", "Source consolidation into one source of truth", "CRM cleanup & deduplication", "GDPR-compliant enrichment", "Data governance & data dictionary", "Integrations (incl. SEF for Serbia)"]
-          }
-        ]
-      },
-      approach: {
-        eyebrow: "APPROACH",
-        heading: "Start where the value is. Build as you go.",
-        steps: [
-          { num: "01", title: "Learn", body: "Your team gets fluent in AI with training built around real commercial work." },
-          { num: "02", title: "Organize", body: "We clean the data and tighten the processes so AI has something solid to stand on." },
-          { num: "03", title: "Scale", body: "Systems, reporting, and automation that keep working after we leave." }
-        ]
-      },
-      about: {
-        eyebrow: "ABOUT",
-        portraitAlt: "Founder portrait — placeholder",
-        bio: "[Founder bio — 15+ years in B2B commercial leadership, 400+ professionals trained]",
-        testimonials: [
-          "[Testimonial — pending consent]",
-          "[Testimonial — pending consent]",
-          "[Testimonial — pending consent]"
-        ]
-      },
-      contact: {
-        eyebrow: "CONTACT",
-        heading: "Ready to make AI actually work?",
-        ctaPrimary: "Book a call",
-        ctaSecondary: "See the course"
-      },
-      footer: {
-        linkedin: "LinkedIn",
-        builtIn: "Built in Belgium & Serbia."
-      }
-    },
-
     sr: {
+      meta: {
+        title: "Zelen — AI, RevOps i uređeni podaci za B2B komercijalu",
+        description: "Zelen pomaže srpskim B2B firmama da AI stvarno proradi u prodaji i marketingu — implementacija, ne još jedan kurs. Zakaži besplatnu dijagnostiku."
+      },
       nav: {
-        logo: "Zelen",
-        literacy: "AI pismenost",
+        logo: "ZELEN",
         services: "Usluge",
-        approach: "Pristup",
-        contact: "Kontakt"
+        education: "Edukacija",
+        about: "O nama",
+        contact: "Kontakt",
+        cta: "Zakaži dijagnostiku"
       },
       hero: {
-        headline: "AI je nova digitalna pismenost. Većina timova još ne govori taj jezik.",
-        subhead: "Pomažemo komercijalnim timovima — prodaja, marketing, RevOps — da AI zaista puste u rad. Krećemo od veština, završavamo sistemima koji ostaju.",
-        ctaPrimary: "Pogledaj obuku",
-        ctaSecondary: "Zakaži poziv"
+        h1: "Da li tvoj tim koristi AI — ili samo kaže da koristi?",
+        subhead: "Pomažem srpskim B2B firmama da AI stvarno prorade tamo gde se pravi novac: u prodaji i marketingu. Ne još jedan kurs — stvarna primena u tvom procesu.",
+        ctaPrimary: "Zakaži besplatnu dijagnostiku",
+        ctaSecondary: "Ili počni od obuke →"
       },
-      gap: {
-        eyebrow: "JAZ",
-        heading: "Svi znaju da je AI bitan. Skoro niko ga ne koristi kako treba.",
+      problems: {
+        eyebrow: "PROBLEMI KOJE REŠAVAMO",
+        heading: "Ako ti ovo zvuči poznato",
         cards: [
-          { lead: "“Znamo da je AI bitan, ali ga tim zapravo ne koristi.”", support: "Alat stoji otvoren u tabu i ignoriše se." },
-          { lead: "“Svako promptuje drugačije, ništa se ne ponavlja.”", support: "Nema standarda, nema pouzdanog rezultata." },
-          { lead: "“Podaci su nam haos, pa AI vraća đubre.”", support: "Rasuti izvori, prljav CRM." },
-          { lead: "“Probali smo alate, ali ništa se nije primilo.”", support: "Nema procesa, nema usvajanja, nema rezultata." }
+          { lead: "Prodaja i marketing rade razdvojeno.", support: "Različiti alati, različiti brojevi, lidovi propadaju kroz pukotine i niko ne drži pipeline." },
+          { lead: "Znaš da je AI bitan, ali ne znaš šta s njim.", support: "Tim otvori alat, proba par promptova, odustane. Bez plana, bez stvarnog učinka." },
+          { lead: "Podaci su ti haos, pa ništa što izgradiš ne drži.", support: "Duplikati, prazna polja, razbacani izvori. Izveštaji lažu, a AI samo pojača buku." }
         ]
+      },
+      pivot: {
+        text: "Većina rukovodilaca sluti da bi tim mogao mnogo više s AI — ali ne ume da kaže šta tačno fali. Alati postoje, konkurencija tiho ubrzava, a tvoji ljudi se snalaze sami. To rešavam: stvarna primena AI u tvom komercijalnom procesu, usvojena od tima — ne ostavljena u otvorenom tabu.",
+        cta: "Zakaži besplatnu dijagnostiku",
+        reassurance: "Besplatno i bez obaveze. Za 45 minuta znaš gde tačno curi vreme i novac."
       },
       services: {
         eyebrow: "USLUGE",
-        heading: "Tri sloja. Jedan pravac.",
-        framing: "Čisti podaci omogućavaju RevOps. RevOps čini AI smislenim. Većina timova kreće od AI obuke — ostalo sledi.",
+        heading: "Implementacija, ne teorija",
+        framing: "Tri stuba, jedan cilj: da AI stvarno proradi u tvom komercijalnom timu.",
         pillars: [
           {
             index: "01",
-            title: "AI",
-            items: ["Kursevi i obuke (osnove AI-ja, prompt inženjering, specijalizovani asistenti, vibe-coding)", "AI audit", "AI implementacija", "AI reporting"]
+            title: "AI u praksi",
+            body: "Od radoznalosti do svakodnevne upotrebe. Krećemo praktičnom obukom koja gradi samopouzdanje, nastavljamo auditom koji pokazuje gde AI štedi vreme u komercijali, a završavamo implementacijom: pravi alati i asistenti u svakodnevnom radu — usvojeni, ne zaboravljeni.",
+            link: "Saznaj više"
           },
           {
             index: "02",
             title: "RevOps",
-            items: ["Obuka", "RevOps assessment", "Implementacija procesa", "Reporting matrica i KPI", "Marketing ↔ Sales alignment (handoff pravila, definicija lida)", "CRM setup i optimizacija (pipeline, automatizacije, lead routing)"]
+            body: "Uvodi red u komercijalni pogon. Procena gde prihod curi i šta prvo rešiti, procesi koje tim stvarno prati (jasni handoff-i, definicije lida), i CRM u koji možeš da veruješ: čist pipeline, automatizacije, rutiranje lidova.",
+            link: "Saznaj više"
           },
           {
             index: "03",
-            title: "Data Management",
-            items: ["Data audit i health check", "Konsolidacija izvora u jedan izvor istine", "CRM cleanup i deduplikacija", "GDPR-compliant enrichment", "Data governance i data dictionary", "Integracije (uklj. SEF za Srbiju)"]
+            title: "Upravljanje podacima",
+            body: "Čisti podaci su temelj svega. Audit pravog stanja (duplikati, prazna polja, razbacani izvori), konsolidacija u jedan izvor istine i čišćenje CRM-a, i pravila ko unosi šta, kako i kada — da podaci ostanu čisti i posle nas.",
+            link: "Saznaj više"
           }
         ]
       },
@@ -796,35 +1146,182 @@
         eyebrow: "PRISTUP",
         heading: "Kreni odakle je vrednost. Gradi u hodu.",
         steps: [
-          { num: "01", title: "Uči", body: "Tim ovladava AI-jem kroz obuku vezanu za stvaran komercijalni rad." },
-          { num: "02", title: "Uredi", body: "Čistimo podatke i zatežemo procese da AI ima na čemu da stoji." },
-          { num: "03", title: "Skaliraj", body: "Sistemi, reporting i automatizacije koji rade i kad odemo." }
+          { num: "01", title: "Nauči", body: "Tim gradi samopouzdanje i praktične veštine za rad sa AI — na stvarnim komercijalnim zadacima, ne apstraktnim primerima." },
+          { num: "02", title: "Uredi", body: "Uređujemo procese i podatke tako da AI ima na čemu da stoji — jasni handoff-i, čist CRM, pouzdani izveštaji." },
+          { num: "03", title: "Skaliraj", body: "Implementiramo alate i automatizacije koje tim koristi svaki dan — i koje rade i kad odemo." }
         ]
+      },
+      education: {
+        eyebrow: "EDUKACIJA",
+        heading: "Nisi još za implementaciju? Počni od obuke.",
+        body: "Praktične AI obuke za komercijalne timove i pojedince — ista logika, manji korak.",
+        ctaPrimary: "Pogledaj obuke",
+        ctaSecondary: "Pitaj za obuku za tvoj tim"
       },
       about: {
         eyebrow: "O MENI",
-        portraitAlt: "Portret osnivača — placeholder",
-        bio: "[Biografija osnivača — 15+ godina u B2B komercijalnom liderstvu, 400+ obučenih profesionalaca]",
+        portraitAlt: "Portret osnivača — TODO: obrađena fotografija",
+        bio: "Radim direktno sa tobom — bez slojeva account menadžera. Iza toga stoji 15+ godina komercijalnog iskustva u B2B: vođenje prodajnih timova, gradnja pipeline-a i, poslednjih godina, uvođenje AI u svakodnevni rad komercijale.",
+        nameTodo: "TODO: puno ime i prezime osnivača (za prikaz uz portret)",
+        statLabel: "profesionalaca obučeno",
+        locationsLabel: "LOKACIJE RADIONICA",
         testimonials: [
-          "[Izjava klijenta — čeka se saglasnost]",
-          "[Izjava klijenta — čeka se saglasnost]",
-          "[Izjava klijenta — čeka se saglasnost]"
+          { quote: "TODO: izjava — prikazati tek po dobijenoj GDPR saglasnosti.", name: "Martin Elezović", role: "NET ZERO — TODO: proveriti tačan naziv funkcije" },
+          { quote: "TODO: izjava — prikazati tek po dobijenoj GDPR saglasnosti.", name: "Sena Bekrić", role: "TODO: firma i funkcija" },
+          { quote: "TODO: treći testimonijal.", name: "TODO: ime i prezime", role: "TODO: firma i funkcija" }
         ]
       },
       contact: {
         eyebrow: "KONTAKT",
-        heading: "Spreman da AI konačno proradi?",
-        ctaPrimary: "Zakaži poziv",
-        ctaSecondary: "Pogledaj kurs"
+        heading: "Zakaži besplatnu dijagnostiku",
+        subhead: "Za 45 minuta pokazujem gde tvoj komercijalni tim gubi vreme — i gde bi AI stvarno mogao da pomogne. Bez obaveze.",
+        form: {
+          firstName: "Ime",
+          lastName: "Prezime",
+          email: "Email",
+          phone: "Telefon",
+          message: "Poruka",
+          optional: "(opciono)",
+          gdpr: "Slažem se da Zelen obradi moje podatke isključivo radi kontakta povodom ovog upita.",
+          gdprTodo: "(TODO: finalan GDPR tekst i link ka politici privatnosti pre lansiranja)",
+          errorRequired: "Ovo polje je obavezno.",
+          errorEmail: "Unesi ispravnu email adresu.",
+          errorGdpr: "Potrebna je saglasnost da bismo mogli da te kontaktiramo.",
+          ctaPrimary: "Zakaži dijagnostiku",
+          ctaSecondary: "Pitaj za obuku",
+          statusDiagnostic: "Hvala! Ovo je zahtev za besplatnu dijagnostiku. Napomena: forma trenutno nije povezana sa servisom za slanje — javi nam se direktno dok se to ne reši (TODO: kontakt endpoint).",
+          statusTraining: "Hvala! Ovo je upit za obuku. Napomena: forma trenutno nije povezana sa servisom za slanje — javi nam se direktno dok se to ne reši (TODO: kontakt endpoint).",
+          endpointNote: "TODO: forma još nije povezana sa servisom za slanje (backend endpoint ili npr. Cal.com/Formspree webhook) — poveži pre lansiranja."
+        }
       },
       footer: {
         linkedin: "LinkedIn",
-        builtIn: "Napravljeno u Belgiji i Srbiji."
+        privacy: "Privatnost",
+        legal: "Uslovi korišćenja",
+        copyright: "Zelen."
+      }
+    },
+
+    en: {
+      meta: {
+        title: "Zelen — AI, RevOps and clean data for B2B commercial teams",
+        description: "Zelen helps Serbian B2B companies make AI actually work in sales and marketing — real implementation, not another course. Book a free diagnostic."
+      },
+      nav: {
+        logo: "ZELEN",
+        services: "Services",
+        education: "Education",
+        about: "About",
+        contact: "Contact",
+        cta: "Book a diagnostic"
+      },
+      hero: {
+        h1: "Is your team using AI — or just saying they are?",
+        subhead: "I help Serbian B2B companies make AI actually work where the money is made: in sales and marketing. Not another course — real implementation inside your process.",
+        ctaPrimary: "Book a free diagnostic",
+        ctaSecondary: "Or start with training →"
+      },
+      problems: {
+        eyebrow: "PROBLEMS WE SOLVE",
+        heading: "If this sounds familiar",
+        cards: [
+          { lead: "Sales and marketing run apart.", support: "Different tools, different numbers — leads fall through the cracks and no one owns the pipeline." },
+          { lead: "You know AI matters — you just don't know what to do with it.", support: "The team opens the tool, tries a few prompts, gives up. No plan, no real impact." },
+          { lead: "Your data is chaos, so nothing you build holds up.", support: "Duplicates, empty fields, scattered sources. Reports lie, and AI just amplifies the noise." }
+        ]
+      },
+      pivot: {
+        text: "Most leaders sense their team could do far more with AI — but can't quite say what's missing. The tools are there, competitors are quietly speeding up, and your people are figuring it out on their own. That's what I fix: real AI implementation inside your commercial process, adopted by the team — not left open in a browser tab.",
+        cta: "Book a free diagnostic",
+        reassurance: "Free, no obligation. In 45 minutes you'll know exactly where time and money are leaking."
+      },
+      services: {
+        eyebrow: "SERVICES",
+        heading: "Implementation, not theory",
+        framing: "Three pillars, one goal: getting AI to actually work in your commercial team.",
+        pillars: [
+          {
+            index: "01",
+            title: "AI in Practice",
+            body: "From curious about AI to using it every day. We start with hands-on training that builds confidence, follow with an audit that shows where AI saves time in your commercial team, and finish with implementation: real tools and assistants in daily work — adopted, not forgotten.",
+            link: "Learn more"
+          },
+          {
+            index: "02",
+            title: "RevOps",
+            body: "Brings order to your commercial engine. An assessment of where revenue leaks and what to fix first, processes the team actually follows (clear handoffs, lead definitions), and a CRM you can trust: clean pipeline, automations, lead routing.",
+            link: "Learn more"
+          },
+          {
+            index: "03",
+            title: "Data Management",
+            body: "Clean data is the foundation for everything. An honest audit of where things stand (duplicates, empty fields, scattered sources), consolidation into one source of truth and CRM cleanup, and rules for who enters what, how, and when — so the data stays clean after we're gone.",
+            link: "Learn more"
+          }
+        ]
+      },
+      approach: {
+        eyebrow: "APPROACH",
+        heading: "Start where the value is. Build as you go.",
+        steps: [
+          { num: "01", title: "Learn", body: "The team builds confidence and practical AI skills — on real commercial tasks, not abstract examples." },
+          { num: "02", title: "Organize", body: "We tighten processes and data so AI has something solid to stand on — clear handoffs, a clean CRM, reports you can trust." },
+          { num: "03", title: "Scale", body: "We implement tools and automations the team uses every day — ones that keep working after we leave." }
+        ]
+      },
+      education: {
+        eyebrow: "EDUCATION",
+        heading: "Not ready for implementation yet? Start with training.",
+        body: "Practical AI training for commercial teams and individuals — same logic, a smaller step.",
+        ctaPrimary: "See the training",
+        ctaSecondary: "Ask about training for your team"
+      },
+      about: {
+        eyebrow: "ABOUT ME",
+        portraitAlt: "Founder portrait — TODO: edited photo",
+        bio: "You work directly with me — no layers of account managers. Behind that is 15+ years of B2B commercial experience: leading sales teams, building pipeline, and, more recently, bringing AI into the everyday work of commercial teams.",
+        nameTodo: "TODO: founder's full name (to display next to the portrait)",
+        statLabel: "professionals trained",
+        locationsLabel: "WORKSHOP LOCATIONS",
+        testimonials: [
+          { quote: "TODO: quote — to be shown only once GDPR consent is obtained.", name: "Martin Elezović", role: "NET ZERO — TODO: verify exact job title" },
+          { quote: "TODO: quote — to be shown only once GDPR consent is obtained.", name: "Sena Bekrić", role: "TODO: company and role" },
+          { quote: "TODO: third testimonial.", name: "TODO: name", role: "TODO: company and role" }
+        ]
+      },
+      contact: {
+        eyebrow: "CONTACT",
+        heading: "Book a free diagnostic",
+        subhead: "In 45 minutes I'll show you where your commercial team is losing time — and where AI could actually help. No obligation.",
+        form: {
+          firstName: "First name",
+          lastName: "Last name",
+          email: "Email",
+          phone: "Phone",
+          message: "Message",
+          optional: "(optional)",
+          gdpr: "I agree that Zelen may process my data solely to respond to this inquiry.",
+          gdprTodo: "(TODO: final GDPR text and privacy policy link before launch)",
+          errorRequired: "This field is required.",
+          errorEmail: "Enter a valid email address.",
+          errorGdpr: "Consent is required so we can contact you.",
+          ctaPrimary: "Book a diagnostic",
+          ctaSecondary: "Ask about training",
+          statusDiagnostic: "Thank you! This is a request for a free diagnostic. Note: this form isn't connected to a sending service yet — reach out to us directly in the meantime (TODO: contact endpoint).",
+          statusTraining: "Thank you! This is a training inquiry. Note: this form isn't connected to a sending service yet — reach out to us directly in the meantime (TODO: contact endpoint).",
+          endpointNote: "TODO: this form is not yet wired to a sending service (backend endpoint, or e.g. a Cal.com/Formspree webhook) — connect before launch."
+        }
+      },
+      footer: {
+        linkedin: "LinkedIn",
+        privacy: "Privacy",
+        legal: "Terms",
+        copyright: "Zelen."
       }
     }
   };
 
-  var state = { lang: "en" };
+  var state = { lang: "sr" };
 
   function t(path){
     return path.split(".").reduce(function(obj, key){
@@ -833,27 +1330,32 @@
   }
 
   // ---------------------------------------------------------------
-  // Dynamic template rendering for repeated blocks (cards, pillars,
-  // steps, testimonials). Static [data-i18n] text nodes are handled
-  // separately by applyStaticText().
+  // Dynamic template rendering for repeated blocks (problem cards,
+  // pillars, approach steps, testimonials). Static [data-i18n] text
+  // nodes are handled separately by applyStaticText().
   // ---------------------------------------------------------------
 
-  function gapIconSVG(){
-    // Restrained thin-outline mark: circle + horizontal dash
-    return '<svg class="gap-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">' +
-      '<circle cx="15" cy="15" r="13.5" stroke="#3A4038" stroke-width="1"/>' +
-      '<line x1="9" y1="15" x2="21" y2="15" stroke="#6B7A65" stroke-width="1"/>' +
+  function problemMarkSVG(){
+    return '<svg class="problem-mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">' +
+      '<circle cx="13" cy="13" r="11.5" stroke="#3A4038" stroke-width="1"/>' +
+      '<line x1="8" y1="13" x2="18" y2="13" stroke="#6B7A65" stroke-width="1"/>' +
       '</svg>';
   }
 
-  function renderGap(){
-    var grid = document.getElementById("gap-grid");
-    var cards = t("gap.cards") || [];
+  function escapeHTML(str){
+    var div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderProblems(){
+    var grid = document.getElementById("problems-grid");
+    var cards = t("problems.cards") || [];
     grid.innerHTML = cards.map(function(card){
-      return '<div class="gap-card">' +
-        gapIconSVG() +
-        '<p class="lead">' + card.lead + '</p>' +
-        '<p class="support">' + card.support + '</p>' +
+      return '<div class="problem-card">' +
+        problemMarkSVG() +
+        '<p class="lead">' + escapeHTML(card.lead) + '</p>' +
+        '<p class="support">' + escapeHTML(card.support) + '</p>' +
         '</div>';
     }).join("");
   }
@@ -861,13 +1363,12 @@
   function renderPillars(){
     var wrap = document.getElementById("pillars");
     var pillars = t("services.pillars") || [];
-    wrap.innerHTML = pillars.map(function(pillar, i){
-      var isPrimary = i === 0; // AI pillar leads, visually emphasized
-      var items = pillar.items.map(function(item){ return "<li>" + item + "</li>"; }).join("");
-      return '<div class="pillar' + (isPrimary ? " pillar--primary" : "") + '">' +
-        '<span class="pillar-index">' + pillar.index + '</span>' +
-        '<h3>' + pillar.title + '</h3>' +
-        '<ul class="pillar-items">' + items + '</ul>' +
+    wrap.innerHTML = pillars.map(function(pillar){
+      return '<div class="pillar">' +
+        '<span class="pillar-index">' + escapeHTML(pillar.index) + '</span>' +
+        '<h3>' + escapeHTML(pillar.title) + '</h3>' +
+        '<p>' + escapeHTML(pillar.body) + '</p>' +
+        '<a class="pillar-link" href="#" data-todo="services-detail">' + escapeHTML(pillar.link) + '</a>' +
         '</div>';
     }).join("");
   }
@@ -877,9 +1378,9 @@
     var steps = t("approach.steps") || [];
     wrap.innerHTML = steps.map(function(step){
       return '<div class="approach-step">' +
-        '<span class="num">' + step.num + '</span>' +
-        '<h3>' + step.title + '</h3>' +
-        '<p>' + step.body + '</p>' +
+        '<span class="num">' + escapeHTML(step.num) + '</span>' +
+        '<h3>' + escapeHTML(step.title) + '</h3>' +
+        '<p>' + escapeHTML(step.body) + '</p>' +
         '</div>';
     }).join("");
   }
@@ -887,9 +1388,20 @@
   function renderTestimonials(){
     var wrap = document.getElementById("testimonials");
     var items = t("about.testimonials") || [];
-    wrap.innerHTML = items.map(function(text){
-      return '<div class="testimonial">' + text + '</div>';
+    wrap.innerHTML = items.map(function(item){
+      return '<div class="testimonial">' +
+        '<p class="quote">' + escapeHTML(item.quote) + '</p>' +
+        '<p class="who">' + escapeHTML(item.name) + '<span>' + escapeHTML(item.role) + '</span></p>' +
+        '</div>';
     }).join("");
+  }
+
+  function renderGdprLabel(){
+    var el = document.querySelector('label[for="gdpr"]');
+    if (!el) return;
+    var text = t("contact.form.gdpr");
+    var todo = t("contact.form.gdprTodo");
+    el.innerHTML = escapeHTML(text) + ' <span class="todo-inline">' + escapeHTML(todo) + '</span>';
   }
 
   function applyStaticText(){
@@ -899,51 +1411,65 @@
     });
   }
 
+  function applyMeta(){
+    document.documentElement.lang = state.lang;
+    var title = t("meta.title");
+    var desc = t("meta.description");
+    if (title) {
+      document.title = title;
+      var ogTitle = document.getElementById("og-title");
+      if (ogTitle) ogTitle.setAttribute("content", title);
+    }
+    if (desc) {
+      var metaDesc = document.getElementById("meta-description");
+      if (metaDesc) metaDesc.setAttribute("content", desc);
+      var ogDesc = document.getElementById("og-description");
+      if (ogDesc) ogDesc.setAttribute("content", desc);
+    }
+    var ogLocale = document.getElementById("og-locale");
+    if (ogLocale) ogLocale.setAttribute("content", state.lang === "sr" ? "sr_RS" : "en_US");
+  }
+
   function setLangButtons(){
-    var isEn = state.lang === "en";
-    [["lang-en", isEn], ["lang-en-footer", isEn], ["lang-sr", !isEn], ["lang-sr-footer", !isEn]].forEach(function(pair){
+    var isSr = state.lang === "sr";
+    [["lang-sr", isSr], ["lang-sr-footer", isSr], ["lang-en", !isSr], ["lang-en-footer", !isSr]].forEach(function(pair){
       var el = document.getElementById(pair[0]);
       if (el) el.setAttribute("aria-pressed", String(pair[1]));
     });
   }
 
   function render(){
-    document.documentElement.lang = state.lang;
+    applyMeta();
     applyStaticText();
-    renderGap();
+    renderProblems();
     renderPillars();
     renderApproachSteps();
     renderTestimonials();
+    renderGdprLabel();
     setLangButtons();
+    clearFormErrors();
+    hideFormStatus();
   }
 
   function setLang(lang){
-    if (lang !== "en" && lang !== "sr") return;
+    if (lang !== "sr" && lang !== "en") return;
     if (state.lang === lang) return;
     state.lang = lang;
     render();
   }
 
-  ["lang-en", "lang-en-footer"].forEach(function(id){
-    var el = document.getElementById(id);
-    if (el) el.addEventListener("click", function(){ setLang("en"); });
-  });
   ["lang-sr", "lang-sr-footer"].forEach(function(id){
     var el = document.getElementById(id);
     if (el) el.addEventListener("click", function(){ setLang("sr"); });
   });
+  ["lang-en", "lang-en-footer"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function(){ setLang("en"); });
+  });
 
   // ---------------------------------------------------------------
-  // Nav scroll state + mobile menu
+  // Mobile nav
   // ---------------------------------------------------------------
-  var navEl = document.getElementById("site-nav");
-  function onScroll(){
-    if (window.scrollY > 12) navEl.classList.add("is-scrolled");
-    else navEl.classList.remove("is-scrolled");
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
   var navToggle = document.getElementById("nav-toggle");
   var navRight = document.getElementById("nav-right");
   navToggle.addEventListener("click", function(){
@@ -956,6 +1482,129 @@
       navToggle.setAttribute("aria-expanded", "false");
     });
   });
+
+  // ---------------------------------------------------------------
+  // Scroll reveal (discreet, respects prefers-reduced-motion)
+  // ---------------------------------------------------------------
+  var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll("[data-reveal]").forEach(function(el){
+      var rect = el.getBoundingClientRect();
+      var alreadyVisible = rect.top < window.innerHeight && rect.bottom > 0;
+      if (alreadyVisible) return; // leave fully visible, no animation needed
+      el.classList.add("reveal-pending");
+      observer.observe(el);
+      // Safety net: if the observer never fires (edge cases, some
+      // screenshot/print tooling, very fast scroll), force visible
+      // anyway so content is never permanently hidden.
+      setTimeout(function(){ el.classList.add("is-visible"); }, 2500);
+    });
+  }
+
+  // ---------------------------------------------------------------
+  // Contact form: client-side validation only. No backend is wired
+  // up (TODO: endpoint) — we never claim the message was sent.
+  // ---------------------------------------------------------------
+  var form = document.getElementById("contact-form");
+  var intentInput = document.getElementById("intent");
+  var statusEl = document.getElementById("form-status");
+  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function clearFormErrors(){
+    ["field-firstName", "field-lastName", "field-email"].forEach(function(id){
+      var field = document.getElementById(id);
+      if (!field) return;
+      field.classList.remove("has-error");
+      var err = field.querySelector(".field-error");
+      if (err) err.classList.remove("is-visible");
+    });
+    var gdprError = document.getElementById("gdpr-error");
+    if (gdprError) gdprError.classList.remove("is-visible");
+  }
+
+  function hideFormStatus(){
+    if (statusEl) { statusEl.textContent = ""; statusEl.classList.remove("is-visible"); }
+  }
+
+  function markInvalid(fieldId){
+    var field = document.getElementById(fieldId);
+    if (!field) return;
+    field.classList.add("has-error");
+    var err = field.querySelector(".field-error");
+    if (err) err.classList.add("is-visible");
+  }
+
+  function validateForm(){
+    clearFormErrors();
+    var valid = true;
+    var firstName = document.getElementById("firstName");
+    var lastName = document.getElementById("lastName");
+    var email = document.getElementById("email");
+    var gdpr = document.getElementById("gdpr");
+    var firstInvalidEl = null;
+
+    if (!firstName.value.trim()) { markInvalid("field-firstName"); valid = false; firstInvalidEl = firstInvalidEl || firstName; }
+    if (!lastName.value.trim()) { markInvalid("field-lastName"); valid = false; firstInvalidEl = firstInvalidEl || lastName; }
+    if (!email.value.trim() || !emailPattern.test(email.value.trim())) { markInvalid("field-email"); valid = false; firstInvalidEl = firstInvalidEl || email; }
+    if (!gdpr.checked) {
+      var gdprError = document.getElementById("gdpr-error");
+      if (gdprError) gdprError.classList.add("is-visible");
+      valid = false;
+      firstInvalidEl = firstInvalidEl || gdpr;
+    }
+
+    if (!valid && firstInvalidEl) firstInvalidEl.focus();
+    return valid;
+  }
+
+  function handleSubmit(intent){
+    intentInput.value = intent;
+    if (!validateForm()) return;
+    var messageKey = intent === "obuka" ? "contact.form.statusTraining" : "contact.form.statusDiagnostic";
+    statusEl.textContent = t(messageKey);
+    statusEl.classList.add("is-visible");
+    // TODO: replace with a real submission (fetch to backend endpoint,
+    // Formspree, Cal.com webhook, etc). No data is sent anywhere yet.
+  }
+
+  document.getElementById("submit-diagnostic").addEventListener("click", function(e){
+    e.preventDefault();
+    handleSubmit("dijagnostika");
+  });
+  document.getElementById("submit-training").addEventListener("click", function(e){
+    e.preventDefault();
+    handleSubmit("obuka");
+  });
+  form.addEventListener("submit", function(e){ e.preventDefault(); });
+
+  [document.getElementById("firstName"), document.getElementById("lastName"), document.getElementById("email"), document.getElementById("gdpr")].forEach(function(el){
+    el.addEventListener("input", clearFormErrors);
+    el.addEventListener("change", clearFormErrors);
+  });
+
+  // ---------------------------------------------------------------
+  // Footer copyright year
+  // ---------------------------------------------------------------
+  var copyrightEl = document.getElementById("footer-copyright");
+  function renderCopyright(){
+    var year = new Date().getFullYear();
+    var label = t("footer.copyright");
+    copyrightEl.textContent = "© " + year + " " + label;
+  }
+  var originalRender = render;
+  render = function(){
+    originalRender();
+    renderCopyright();
+  };
 
   render();
 })();
